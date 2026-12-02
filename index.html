@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ncSender — Run your CNC from one clean screen</title>
-  <meta name="description" content="ncSender is a cross-platform CNC controller for grblHAL machines: 3D visualizer, jogging, probing, tool management and plugins in one app, on the desktop or a touchscreen at the machine.">
+  <meta name="description" content="ncSender is a cross-platform CNC controller for grblHAL, Grbl 1.1 and FluidNC machines: 3D visualizer, jogging, probing, tool management and plugins in one app, on the desktop or a touchscreen at the machine.">
   <link rel="canonical" href="https://ncsender.xyz/">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ncSender — Run your CNC from one clean screen">
-  <meta property="og:description" content="A cross-platform CNC controller for grblHAL machines. Free open-source Community edition, Pro for production.">
+  <meta property="og:description" content="A cross-platform CNC controller for grblHAL, Grbl 1.1 and FluidNC machines. Free open-source Community edition, Pro for production.">
   <meta property="og:url" content="https://ncsender.xyz/">
   <meta property="og:image" content="https://ncsender.xyz/assets/desktop-hero-poster.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -97,9 +97,9 @@
   <!-- Hero -->
   <div class="wrap" style="padding-top: 96px; padding-bottom: 56px;">
     <div style="display: flex; flex-direction: column; gap: 28px; max-width: 760px;">
-      <div class="eyebrow">Free open-source Community edition · Pro for production · grblHAL · Grbl 1.1 (beta) · FluidNC (beta)</div>
+      <div class="eyebrow">Free open-source Community edition · Pro for production · grblHAL · Grbl 1.1 · FluidNC</div>
       <h1 style="color: #e6ecf2;">Run your CNC from one clean screen.</h1>
-      <p style="font-size: 20px; max-width: 620px;">ncSender is a cross-platform controller for grblHAL machines — a 3D visualizer, jogging, probing, tool management and plugins in one app, on the desktop or a touchscreen at the machine.</p>
+      <p style="font-size: 20px; max-width: 620px;">ncSender is a cross-platform controller for grblHAL, Grbl 1.1 and FluidNC machines — a 3D visualizer, jogging, probing, tool management and plugins in one app, on the desktop or a touchscreen at the machine.</p>
       <div class="hero-cta" style="display: flex; gap: 12px;">
         <a class="btn btn-primary" href="#download">Download ncSender
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
@@ -221,12 +221,12 @@
   <div class="rule"></div>
   <div class="wrap band" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px;">
     <div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px;">
-      <div class="eyebrow">Built for grblHAL · Grbl 1.1 and FluidNC (beta)</div>
-      <h2 style="color: #e6ecf2;">It speaks grblHAL, and now classic Grbl and FluidNC too.</h2>
+      <div class="eyebrow">grblHAL · Grbl 1.1 · FluidNC</div>
+      <h2 style="color: #e6ecf2;">It speaks grblHAL, classic Grbl 1.1 and FluidNC.</h2>
       <p>ncSender uses grblHAL's extended protocol directly. On connect it asks the board what it is and what it can do, then builds the settings, alarms and controls around the answer instead of a one-size-fits-all table.</p>
-      <p><strong style="color: #e6ecf2;">New: classic Grbl 1.1 support (beta).</strong> Shapeoko and other Arduino-based Grbl 1.1 machines can connect, run jobs, jog and probe, with a Firmware tab for the standard Grbl settings.</p>
-      <p><strong style="color: #e6ecf2;">New: FluidNC support (beta).</strong> ESP32 boards running FluidNC connect over USB or Wi-Fi, with a Config tab for the board's YAML configuration.</p>
-      <p>Features that need grblHAL's extended protocol stay grblHAL-only.</p>
+      <p><strong style="color: #e6ecf2;">Classic Grbl 1.1.</strong> Shapeoko and other Grbl 1.1 machines are fully supported: run jobs, jog, probe and change tools, with a Firmware tab for the standard Grbl settings. ncSender translates its probing and tool change routines for Grbl on the fly, so they work the same as on grblHAL.</p>
+      <p><strong style="color: #e6ecf2;">FluidNC.</strong> ESP32 boards running FluidNC connect over USB or Wi-Fi, with a Config tab for the board's YAML configuration.</p>
+      <p>A few controls that depend on the board itself, such as extra I/O ports, are only there when the firmware offers them.</p>
     </div>
     <div class="grid-3">
       <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1abc9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"></rect><path d="M6 12h.01M10 12h.01M14 12h4"></path></svg><div style="display: flex; flex-direction: column; gap: 6px;"><h3 style="color: #e6ecf2;">USB, Ethernet or Wi-Fi</h3><p style="font-size: 14px;">Serial over USB, or TCP and WebSocket for networked boards. Auto-connect finds the controller on its own and ignores Bluetooth and debug ports.</p></div></div>
@@ -368,7 +368,7 @@
     <div class="grid-4">
       <div style="display: flex; flex-direction: column; gap: 12px;">
         <div style="display: flex; align-items: center; gap: 8px;"><img src="assets/logo.svg" alt="" style="height: 22px; width: auto;"><span style="font-weight: 800; color: #e6ecf2;">ncSender</span></div>
-        <p style="font-size: 14px;">A CNC controller for grblHAL.</p>
+        <p style="font-size: 14px;">A CNC controller for grblHAL, Grbl 1.1 and FluidNC.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;"><div class="chip">Product</div><a href="#features" style="color: #93a2b4;">Features</a><a href="#accessories" style="color: #93a2b4;">Accessories</a><a href="#editions" style="color: #93a2b4;">Editions</a><a href="https://docs.ncsender.xyz" style="color: #93a2b4;">Documentation</a></div>
       <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px;"><div class="chip">Community</div><a href="https://discord.gg/3U5Jx2q2wZ" style="color: #93a2b4;">Discord</a><a href="https://github.com/siganberg/ncSender" style="color: #93a2b4;">GitHub</a><a href="https://github.com/siganberg/ncSender/issues" style="color: #93a2b4;">Issues</a><a href="https://github.com/siganberg/ncSender/releases" style="color: #93a2b4;">Releases</a></div>
