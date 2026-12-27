@@ -1,0 +1,42 @@
+#!/bin/bash
+# ncSender remote support, for ncSenderOS images without the ncsender-support command.
+#   start: curl -sL ncsender.xyz/support | bash
+#   stop:  curl -sL ncsender.xyz/support | bash -s stop
+# The session lasts only while the start command keeps running (Ctrl+C ends it).
+set -e
+
+KEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHc0OsLfmdFvVL1Anx9QAsHHfFozb8GiM8kzEgebmtuG ncsender-support"
+BIN=/usr/local/bin/cloudflared
+AUTH=/root/.ssh/authorized_keys
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "Run this as root (or put sudo before bash)."
+    exit 1
+fi
+
+cleanup() {
+    pkill -x cloudflared 2>/dev/null || true
+    [ -f "$AUTH" ] && sed -i "/ncsender-support/d" "$AUTH"
+    rm -f "$BIN"
+}
+
+if [ "$1" = "stop" ]; then
+    cleanup
+    echo "Remote support stopped and removed."
+    exit 0
+fi
+
+arch=$(dpkg --print-architecture)
+curl -fsSL -o "$BIN" "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$arch"
+chmod +x "$BIN"
+mkdir -p /root/.ssh && chmod 700 /root/.ssh
+grep -q ncsender-support "$AUTH" 2>/dev/null || echo "$KEY" >> "$AUTH"
+chmod 600 "$AUTH"
+systemctl is-active --quiet ssh || systemctl start ssh
+
+trap cleanup EXIT
+echo
+echo "Send support the https://....trycloudflare.com line shown below."
+echo "Press Ctrl+C to end the session."
+echo
+"$BIN" tunnel --url ssh://localhost:22
